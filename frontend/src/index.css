@@ -1,0 +1,14 @@
+@import "tailwindcss";
+:root { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; color: #ede9fe; font-family: "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(50rem 30rem at 90% 0, #3b176b88, transparent), radial-gradient(40rem 30rem at 0 80%, #17306b66, transparent), #07050d; background-attachment: fixed; }
+@layer components {
+  .glass { @apply min-w-0 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-r from-violet-600 to-blue-600 px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50; }
+  .ghost { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/15 px-3 py-2 text-sm transition hover:bg-white/10; }
+  .field { @apply w-full rounded-xl border border-white/10 bg-black/40 p-3 outline-none focus:border-violet-400; }
+  .enter { animation: enter .35s ease-out; }
+}
+@keyframes enter { from { transform: translateY(8px); opacity: .4 } }
+:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

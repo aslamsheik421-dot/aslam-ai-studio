@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: aslam-ai-studio
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && python serve.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: APP_PASSWORD   # your access code, 10+ characters (Render asks for it)
+        sync: false
+      - key: HF_TOKEN       # Hugging Face Read token (Render asks for it)
+        sync: false
+      - key: SECRET_KEY     # signs the login cookie
+        generateValue: true
+      - key: STUDIO_DATA    # temporary storage
+        value: /tmp/studio
+      - key: DAILY_JOB_LIMIT
+        value: "20"
+      - key: DAILY_PER_USER_LIMIT
+        value: "5"
+      - key: RETENTION_HOURS
+        value: "24"
+      - key: MAX_STORED_MB
+        value: "300"
